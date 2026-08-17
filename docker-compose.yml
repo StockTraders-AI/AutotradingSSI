@@ -1,0 +1,28 @@
+version: '3'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - REACT_APP_API_URL=http://45.251.114.164:8888
+    command: ["python","-m","http.server","80","--directory","/app/frontend/build"]
+    ports:
+      - '8081:80'
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '8888:8888'
+    environment:
+      - API_BASE_URL=http://45.251.114.164:8888
+    volumes:
+      - ./Backend/autotrade_state.json:/app/autotrade_state.json
+      - ./Backend/positions.json:/app/positions.json
+      - ./Backend/data/users.db:/app/data/users.db
+      - ./Backend/data/trading_data.db:/app/data/trading_data.db

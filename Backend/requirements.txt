@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+httpx
+pyjwt
+python-multipart
+pandas
+unidecode
+pydantic
+ssi_fctrading
+cryptography
+configparser
+selenium
+webdriver_manager
+fastapi-utils
+typing-inspect
+filelock
+sqlalchemy

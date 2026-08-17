@@ -1,0 +1,29 @@
+[
+  {
+    "symbol": "HVN",
+    "market": "HSX",
+    "buy_qty": 100,
+    "qty_remaining": 100,
+    "buy_date": "2025-11-11",
+    "status": "open",
+    "t1_no_buy": "2025-11-12"
+  },
+  {
+    "symbol": "KHG",
+    "market": "HSX",
+    "buy_qty": 100,
+    "qty_remaining": 100,
+    "buy_date": "2025-11-11",
+    "status": "open",
+    "t1_no_buy": "2025-11-12"
+  },
+  {
+    "symbol": "MSH",
+    "market": "HSX",
+    "buy_qty": 100,
+    "qty_remaining": 100,
+    "buy_date": "2025-11-12",
+    "status": "open",
+    "t1_no_buy": "2025-11-13"
+  }
+]

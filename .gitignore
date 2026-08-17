@@ -1,0 +1,34 @@
+# Loại bỏ các thư mục do npm tạo
+node_modules/
+fe/build/
+
+# Loại bỏ các file cấu hình nhạy cảm hoặc tự động tạo
+*.env
+fe/.env
+Backend/.env
+
+# Loại bỏ thư mục ảo hóa Python
+Backend/venv/
+
+# Loại bỏ database chứa dữ liệu thật
+*.db
+*.sqlite
+*.sqlite3
+
+# Loại bỏ các file tạo tự động
+Backend/__pycache__/
+*.pyc
+*.pyo
+*.log
+
+# Loại bỏ các file tạm thời của hệ thống
+.DS_Store
+Thumbs.db
+
+# Loại bỏ các file lock hoặc cài đặt tạm thời
+package-lock.json
+yarn.lock
+
+# Docker và các tệp tạo tự động
+docker-compose.override.yml
+.env.* # nếu có các biến môi trường local

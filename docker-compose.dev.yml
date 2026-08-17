@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  frontend:
+    image: node:18
+    working_dir: /app/fe
+    volumes:
+      - ./fe:/app/fe
+      - /app/fe/node_modules
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+      - REACT_APP_API_URL=http://45.251.114.164:8888
+    command: sh -c "npm ci || npm install && npm start"
+    ports:
+      - "8081:3000"         # mở UI dev ra 8081 (hoặc dùng 3000:3000 nếu bạn muốn)
+
+  backend:
+    image: python:3.9
+    working_dir: /app/Backend
+    volumes:
+      - ./Backend:/app/Backend
+    environment:
+      - API_BASE_URL=http://45.251.114.164:8888
+      - WATCHFILES_FORCE_POLLING=1
+      - PYTHONUNBUFFERED=1
+      - SERVE_FE_BUILD=0             # <-- đảm bảo không mount FE build ở dev
+      - FE_BUILD_DIR=/app/frontend/build
+    command: >
+      sh -c "
+        python -m pip install --no-cache-dir -r requirements.txt &&
+        python -m pip install 'uvicorn[standard]' &&
+        python -m uvicorn app:app --host 0.0.0.0 --port 8888
+                               --reload --reload-dir /app/Backend
+      "
+    ports:
+      - "8888:8888"
